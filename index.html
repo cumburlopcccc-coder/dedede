@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÖMER | Resmi Web Sitesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1b1b32 0%, #09090e 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glow-bg {
+            position: fixed;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulse 6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.65; }
+            100% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 9, 14, 0.78);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #d4af37;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #e2e2ec;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 24px 60px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 6px;
+            color: #d4af37;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 12vw, 8.8rem);
+            font-weight: 900;
+            letter-spacing: 16px;
+            background: linear-gradient(135deg, #fff6d1 0%, #d4af37 48%, #a67810 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 24px rgba(212, 175, 55, 0.28));
+            margin-bottom: 22px;
+        }
+
+        .description {
+            max-width: 620px;
+            margin: 0 auto 36px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #c2c2d4;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 42px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #09090e;
+            background: linear-gradient(90deg, #d4af37, #f5e6ad, #d4af37);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+            transition: all 0.35s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 0 38px rgba(212, 175, 55, 0.65);
+        }
+
+        .section {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 72px 24px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: left;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .card h3 {
+            color: #f3e2a6;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: #b8b8cc;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px 44px;
+            font-size: 0.8rem;
+            color: #7c7c92;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(212, 175, 55, 0.14);
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-title {
+                letter-spacing: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <nav>
+        <a href="#top" class="nav-logo">ÖMER</a>
+        <div class="nav-links">
+            <a href="#hakkimda">Hakkımda</a>
+            <a href="#projeler">Projeler</a>
+            <a href="#iletisim">İletişim</a>
+        </div>
+    </nav>
+
+    <section id="top" class="hero">
+        <p class="subtitle">Efsanevi Tasarım &bull; Güçlü Vizyon</p>
+        <h1 class="main-title">ÖMER</h1>
+        <p class="description">
+            Sıradanın ötesinde, modern ve ihtişamlı dijital dünyaya hoş geldiniz.
+            Burada estetik, güç ve teknoloji bir araya geliyor.
+        </p>
+        <button class="btn" type="button" onclick="selamVer()">Keşfet</button>
+    </section>
+
+    <section id="hakkimda" class="section">
+        <h2 class="section-title">HAKKIMDA</h2>
+        <div class="card">
+            <h3>Vizyon ve Stil</h3>
+            <p>
+                ÖMER markası; net çizgiler, koyu ve altın tonlarının dengesi ve sade ama
+                etkileyici bir dijital vitrin anlayışıyla hazırlandı.
+            </p>
+        </div>
+    </section>
+
+    <section id="projeler" class="section">
+        <h2 class="section-title">PROJELER</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Web ve Arayüz</h3>
+                <p>Hızlı açılan, okunaklı ve her ekrana uyum sağlayan modern sayfa düzenleri.</p>
+            </div>
+            <div class="card">
+                <h3>Otomasyon ve Kod</h3>
+                <p>Python tabanlı pratik çözümler ve düzenli geliştirme akışları.</p>
+            </div>
+            <div class="card">
+                <h3>Yeni Fikirler</h3>
+                <p>İhtiyaca göre kolayca genişletilebilen modüler yapılar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="section">
+        <h2 class="section-title">İLETİŞİM</h2>
+        <div class="card">
+            <h3>Bağlantı</h3>
+            <p>
+                Bu alanı e-posta adresi, sosyal hesap bağlantıları veya iletişim notlarıyla
+                kendi bilgilerine göre güncelleyebilirsin.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 ÖMER &bull; Tüm Hakları Saklıdır
+    </footer>
+
+    <script>
+        function selamVer() {
+            alert("ÖMER dünyasına hoş geldin!");
+        }
+    </script>
+</body>
+</html>
